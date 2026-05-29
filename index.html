@@ -1,27 +1,25 @@
-cat > index.html << 'EOF'
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Galactic Shooter – لمسی پیشرفته</title>
+  <title>Galactic Shooter</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="game-container">
     <canvas id="gameCanvas"></canvas>
     <div class="hud">
-      <div class="score-board">🎯 امتیاز: <span id="scoreValue">0</span></div>
-      <div class="high-score">🏆 بهترین: <span id="highScoreValue">0</span></div>
+      <div class="score-board">🎯 Score: <span id="scoreValue">0</span></div>
+      <div class="high-score">🏆 Best: <span id="highScoreValue">0</span></div>
     </div>
     <div class="game-over" id="gameOverlay" style="display: none;">
-      <h1>بازی تمام شد!</h1>
-      <p>امتیاز شما: <span id="finalScore">0</span></p>
-      <button id="restartButton">🔁 شروع دوباره</button>
+      <h1>Game Over</h1>
+      <p>Your score: <span id="finalScore">0</span></p>
+      <button id="restartButton">🔄 Restart</button>
     </div>
-    <div class="start-hint" id="startHint">✨ برای شروع هر جایی را لمس کنید ✨</div>
+    <div class="start-hint" id="startHint">✨ Tap anywhere to start ✨</div>
   </div>
   <script src="script.js"></script>
 </body>
 </html>
-EOF

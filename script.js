@@ -1,4 +1,3 @@
-cat > script.js << 'EOF'
 (function(){
   const canvas = document.getElementById('gameCanvas');
   const ctx = canvas.getContext('2d');
@@ -217,4 +216,3 @@ cat > script.js << 'EOF'
   }
   init();
 })();
-EOF
