@@ -1,0 +1,134 @@
+cat > style.css << 'EOF'
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: radial-gradient(circle at center, #0a0f1e, #03060c);
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
+  touch-action: none;
+}
+
+.game-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: crosshair;
+}
+
+.hud {
+  position: absolute;
+  top: 20px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 24px;
+  background: rgba(10, 20, 30, 0.65);
+  backdrop-filter: blur(12px);
+  border-radius: 60px;
+  margin: 0 20px;
+  z-index: 10;
+  font-weight: bold;
+  font-size: 1.4rem;
+  color: #fff;
+  text-shadow: 0 2px 5px rgba(0,0,0,0.3);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+.score-board, .high-score {
+  background: rgba(0,0,0,0.4);
+  padding: 6px 18px;
+  border-radius: 40px;
+  backdrop-filter: blur(4px);
+}
+
+.game-over {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(16px);
+  padding: 2rem 3rem;
+  border-radius: 48px;
+  text-align: center;
+  color: white;
+  z-index: 20;
+  border: 1px solid rgba(255,255,255,0.3);
+  box-shadow: 0 25px 40px rgba(0,0,0,0.5);
+  min-width: 260px;
+}
+
+.game-over h1 {
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, #ffaa44, #ff4d4d);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.game-over p {
+  font-size: 1.3rem;
+  margin-bottom: 1.5rem;
+}
+
+#restartButton {
+  background: linear-gradient(90deg, #3a86ff, #8338ec);
+  border: none;
+  padding: 12px 28px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  border-radius: 40px;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.3);
+}
+
+#restartButton:active {
+  transform: scale(0.96);
+}
+
+.start-hint {
+  position: absolute;
+  bottom: 30%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 1.2rem;
+  color: rgba(255,255,200,0.8);
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(8px);
+  width: fit-content;
+  margin: 0 auto;
+  padding: 10px 24px;
+  border-radius: 60px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+@media (max-width: 600px) {
+  .hud { font-size: 1rem; padding: 8px 18px; margin: 10px 12px; }
+  .game-over { padding: 1.2rem 1.5rem; width: 80%; }
+  .start-hint { font-size: 1rem; bottom: 25%; }
+}
+EOF
